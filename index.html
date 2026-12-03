@@ -113,12 +113,14 @@
 
     /* Reference Editorial Stone-Grey Hero Backdrop (Matched to Portrait #c0b9b1) */
     .hero-stone-bg {
-      background: radial-gradient(circle at 66% 45%, #cbc5be 0%, #c0b9b1 52%, #b5aea6 100%);
+      background: radial-gradient(circle at 66% 45%, #c5beb6 0%, #c0b9b1 52%, #b0a89f 100%);
     }
 
-    .hero-portrait-mask {
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000000 28%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000000 28%);
+    @media (min-width: 1024px) {
+      .hero-portrait-mask {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000000 28%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000000 28%);
+      }
     }
 
     /* Header Light-over-Hero -> Dark-on-Scroll Transition */
@@ -471,12 +473,12 @@
         src="assets/founder-adama-jobe-hero-light.jpg"
         onerror="this.onerror=null; this.src='assets/founder-adama-jobe.png';"
         alt="Adama Jobe, Founder of THE BOARD MODEL MANAGEMENT"
-        class="h-full w-full object-cover object-[58%_25%] lg:object-[50%_22%] opacity-90 lg:opacity-100"
+        class="h-full w-full object-cover object-[64%_18%] lg:object-[50%_22%] opacity-100"
         fetchpriority="high"
         decoding="async"
       />
-      <!-- Soft mobile legibility gradient -->
-      <div class="lg:hidden absolute inset-0 bg-gradient-to-r from-[#c0b9b1]/90 via-[#c0b9b1]/45 to-transparent"></div>
+      <!-- Subtle mobile scrim for crisp text legibility without washing out stone tone -->
+      <div class="lg:hidden absolute inset-0 bg-gradient-to-t from-[#b5aea6]/75 via-[#b5aea6]/20 to-transparent"></div>
     </div>
 
     <!-- Top Spacer for Fixed Header -->
