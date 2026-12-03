@@ -409,18 +409,18 @@
        SECTION 1: STATEMENT HERO (100VH) - EXACT REFERENCE SPLIT
   ========================================================== -->
   <section id="top" class="relative h-screen min-h-[720px] w-full overflow-hidden hero-stone-bg text-[#0A0A0A] flex flex-col justify-between">
-    <!-- Right Half: Bottom-Anchored B&W Portrait of Adama Jobe -->
-    <div class="absolute inset-y-0 right-0 w-full lg:w-[58%] flex items-end justify-center lg:justify-end pointer-events-none z-0">
+    <!-- Right Half: Full-Head Studio Portrait of Adama Jobe -->
+    <div class="absolute inset-y-0 right-0 w-full lg:w-[64%] flex items-end justify-center lg:justify-end pointer-events-none z-0 overflow-hidden">
       <img
-        src="assets/founder-adama-jobe.png"
-        onerror="this.onerror=null; this.src='assets/founder-adama-jobe-hero.jpg';"
+        src="assets/founder-adama-jobe-hero-light.jpg"
+        onerror="this.onerror=null; this.src='assets/founder-adama-jobe.png';"
         alt="Adama Jobe, Founder of THE BOARD MODEL MANAGEMENT"
-        class="h-[62vh] sm:h-[78vh] lg:h-[92vh] max-h-[880px] w-auto object-contain object-bottom grayscale contrast-[1.12] opacity-90 lg:opacity-100 lg:mr-[4%]"
+        class="h-full w-full object-cover object-[58%_25%] lg:object-[50%_22%] grayscale contrast-[1.08] opacity-90 lg:opacity-100"
         fetchpriority="high"
         decoding="async"
       />
-      <!-- Soft mobile/tablet legibility gradient on left edge -->
-      <div class="absolute inset-0 bg-gradient-to-r from-[#d4d0cb]/90 via-[#d4d0cb]/35 to-transparent lg:from-[#d4d0cb]/30 lg:via-transparent"></div>
+      <!-- Seamless left-edge studio fade -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#d8d4d0] via-[#d8d4d0]/45 to-transparent lg:from-[#d8d4d0] lg:via-transparent lg:w-1/2"></div>
     </div>
 
     <!-- Top Spacer for Fixed Header -->
