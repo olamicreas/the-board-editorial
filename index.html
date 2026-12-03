@@ -219,6 +219,46 @@
       100% { transform: scaleX(1); }
     }
 
+    /* Editorial Hero Staggered Entrance Choreography */
+    .hero-reveal-mask {
+      overflow: hidden;
+      display: block;
+    }
+    .hero-reveal-item {
+      display: block;
+      transform: translateY(112%);
+      opacity: 0;
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
+    }
+    #top.is-ready .hero-reveal-item {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .hero-fade-up {
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
+    }
+    #top.is-ready .hero-fade-up {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .hero-line-draw {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #top.is-ready .hero-line-draw {
+      transform: scaleX(1);
+    }
+    .scroll-bob {
+      animation: scrollBob 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
     /* Campaign Archive Image Zoom */
     .campaign-frame img {
       filter: grayscale(100%) contrast(1.08);
@@ -313,15 +353,24 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-slide,
       .kinetic-char,
       .bento-img,
-      .campaign-frame img {
+      .campaign-frame img,
+      .hero-reveal-item,
+      .hero-fade-up,
+      .hero-line-draw,
+      .scroll-bob {
         transition: none !important;
+        animation: none !important;
       }
-      .kinetic-char {
+      .kinetic-char,
+      .hero-reveal-item,
+      .hero-fade-up {
         transform: none;
         opacity: 1;
+      }
+      .hero-line-draw {
+        transform: scaleX(1);
       }
     }
   </style>
@@ -429,24 +478,32 @@
     <!-- Left-Aligned Editorial Typographic Lockup -->
     <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 my-auto">
       <div class="max-w-2xl">
-        <p class="font-sans font-semibold text-[11px] sm:text-xs uppercase tracking-[0.34em] text-[#171717] mb-5">
-          DISCOVER &nbsp;&bull;&nbsp; REPRESENT &nbsp;&bull;&nbsp; EMPOWER
-        </p>
+        <div class="hero-reveal-mask mb-5">
+          <p class="hero-reveal-item font-sans font-semibold text-[11px] sm:text-xs uppercase tracking-[0.34em] text-[#171717]" style="transition-delay: 80ms;">
+            DISCOVER &nbsp;&bull;&nbsp; REPRESENT &nbsp;&bull;&nbsp; EMPOWER
+          </p>
+        </div>
 
         <h1 id="kineticTitle" class="font-serif font-bold tracking-[0.04em] text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.96] text-[#000000] uppercase" data-lines="THE BOARD">
           THE BOARD
         </h1>
 
-        <p class="font-serif italic font-semibold tracking-[0.04em] text-2xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] text-[#0A0A0A] uppercase mt-1">
-          MODEL MANAGEMENT
-        </p>
+        <div class="hero-reveal-mask mt-1">
+          <p class="hero-reveal-item font-serif italic font-semibold tracking-[0.04em] text-2xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] text-[#0A0A0A] uppercase" style="transition-delay: 320ms;">
+            MODEL MANAGEMENT
+          </p>
+        </div>
 
-        <p class="mt-6 font-serif italic font-medium text-xl sm:text-2xl text-[#0A0A0A] leading-snug max-w-md">
-          A global agency, rooted in talent,<br />
-          driven by opportunity.
-        </p>
+        <div class="mt-6 max-w-md space-y-0.5 font-serif italic font-medium text-xl sm:text-2xl text-[#0A0A0A] leading-snug">
+          <span class="hero-reveal-mask">
+            <span class="hero-reveal-item" style="transition-delay: 460ms;">A global agency, rooted in talent,</span>
+          </span>
+          <span class="hero-reveal-mask">
+            <span class="hero-reveal-item" style="transition-delay: 580ms;">driven by opportunity.</span>
+          </span>
+        </div>
 
-        <div class="mt-9">
+        <div class="mt-9 hero-fade-up" style="transition-delay: 700ms;">
           <a href="./women/" class="magnetic-btn inline-flex items-center gap-4 px-8 py-4 bg-[#0A0A0A] text-purewhite font-mono font-medium text-[11px] uppercase tracking-[0.22em] hover:bg-[#262626] transition-colors" data-strength="0.28">
             <span>Explore Our Models</span>
             <span aria-hidden="true">&rarr;</span>
@@ -457,15 +514,17 @@
 
     <!-- Bottom Hero Hairline & Scroll Prompt -->
     <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 pb-6">
-      <div class="relative border-t border-black/30 pt-4 flex items-center justify-between gap-4 font-mono font-medium text-[10px] uppercase tracking-[0.24em] text-[#171717]">
-        <div class="truncate">FASHION &nbsp;/&nbsp; BEAUTY &nbsp;/&nbsp; TALENT &nbsp;/&nbsp; OPPORTUNITY</div>
+      <div class="relative pt-4 flex items-center justify-between gap-4 font-mono font-medium text-[10px] uppercase tracking-[0.24em] text-[#171717]">
+        <span class="hero-line-draw absolute top-0 left-0 right-0 h-px bg-black/30" style="transition-delay: 650ms;"></span>
 
-        <a href="#campaign-archive" class="absolute left-1/2 -translate-x-1/2 -top-6 flex flex-col items-center gap-1 text-[#0A0A0A] hover:text-pureblack transition-colors">
+        <div class="hero-fade-up truncate" style="transition-delay: 820ms;">FASHION &nbsp;/&nbsp; BEAUTY &nbsp;/&nbsp; TALENT &nbsp;/&nbsp; OPPORTUNITY</div>
+
+        <a href="#campaign-archive" class="hero-fade-up absolute left-1/2 -translate-x-1/2 -top-6 flex flex-col items-center gap-1 text-[#0A0A0A] hover:text-pureblack transition-colors" style="transition-delay: 900ms;">
           <span class="text-[9px] font-semibold tracking-[0.28em]">SCROLL</span>
-          <span class="text-base leading-none font-bold">&darr;</span>
+          <span class="scroll-bob text-base leading-none font-bold">&darr;</span>
         </a>
 
-        <div class="hidden sm:block truncate">MORE THAN A MODEL AGENCY</div>
+        <div class="hero-fade-up hidden sm:block truncate" style="transition-delay: 820ms;">MORE THAN A MODEL AGENCY</div>
       </div>
     </div>
   </section>
@@ -902,19 +961,32 @@
       // Set Year
       document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-      // Dismiss Preloader
+      // Dismiss Preloader & Trigger Hero Entrance Choreography
       const preloader = document.getElementById('sitePreloader');
+      const heroEl = document.getElementById('top');
+      function revealHero() {
+        if (heroEl) heroEl.classList.add('is-ready');
+        const titleEl = document.getElementById('kineticTitle');
+        if (titleEl) {
+          titleEl.querySelectorAll('.kinetic-char').forEach((c) => c.classList.add('revealed'));
+        }
+      }
+
       if (preloader) {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const hidePreloader = () => {
           preloader.classList.add('is-done');
+          revealHero();
           setTimeout(() => preloader.remove(), 750);
         };
         if (reduced) {
           preloader.remove();
+          revealHero();
         } else {
           setTimeout(hidePreloader, 850);
         }
+      } else {
+        revealHero();
       }
 
       // Initialize AOS (Animate On Scroll)
@@ -1039,11 +1111,7 @@
           }
         });
 
-        requestAnimationFrame(() => {
-          setTimeout(() => {
-            titleEl.querySelectorAll('.kinetic-char').forEach((c) => c.classList.add('revealed'));
-          }, 80);
-        });
+        // Characters are revealed in sync with preloader dismissal via revealHero()
       }
       initKineticTitle();
 
