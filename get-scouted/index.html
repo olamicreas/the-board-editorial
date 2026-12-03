@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Scouted | THE BOARD MODEL MANAGEMENT</title>
+  <meta name="description" content="Official scouting application for THE BOARD MODEL MANAGEMENT. Submit natural digitals and measurements with zero upfront fees." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            pureblack: '#000000', obsidian: '#0A0A0A', charcoal: '#171717',
+            graphite: '#262626', ash: '#737373', silver: '#A3A3A3', mist: '#E5E5E5', purewhite: '#FFFFFF',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../css/agency.css" />
+  <style>
+    .apple-input {
+      width: 100%;
+      background-color: #050505;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.875rem 1rem;
+      font-size: 0.8125rem;
+      color: #ffffff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .apple-input::placeholder {
+      color: #737373;
+    }
+    .apple-input:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.85);
+      background-color: #0A0A0A;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+    }
+    .dropzone-active {
+      border-color: #ffffff !important;
+      background-color: rgba(255, 255, 255, 0.05) !important;
+    }
+  </style>
+</head>
+<body class="bg-pureblack text-purewhite selection:bg-purewhite selection:text-pureblack">
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
+      <a href="../index.html" class="magnetic-btn flex items-center gap-3 focus:outline-none" data-strength="0.18">
+        <span class="font-serif text-xl md:text-2xl tracking-[0.22em] font-medium text-purewhite">THE BOARD</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+        <a href="../index.html" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Home</a>
+        <a href="../women/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Women</a>
+        <a href="../men/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Men</a>
+        <a href="../development/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Development</a>
+        <a href="../journal/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Journal</a>
+        <a href="../get-scouted/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-purewhite border-b border-purewhite py-2" data-strength="0.24">Get Scouted</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <a href="../women/" class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-[10px] font-mono uppercase tracking-[0.22em] border border-white/25 hover:bg-purewhite hover:text-pureblack transition-colors duration-300" data-strength="0.28">
+          <span>View Talent</span><span>&nearr;</span>
+        </a>
+        <button id="mobileMenuToggle" type="button" class="lg:hidden p-2 text-purewhite focus:outline-none" aria-label="Toggle Menu">
+          <div class="w-6 flex flex-col gap-1.5"><span class="block h-px w-full bg-purewhite"></span><span class="block h-px w-4 ml-auto bg-purewhite"></span></div>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-pureblack/95 px-6 py-8">
+      <div class="flex flex-col gap-5">
+        <a href="../index.html" class="text-sm uppercase tracking-[0.22em] text-mist">Home</a>
+        <a href="../women/" class="text-sm uppercase tracking-[0.22em] text-mist">Women</a>
+        <a href="../men/" class="text-sm uppercase tracking-[0.22em] text-mist">Men</a>
+        <a href="../development/" class="text-sm uppercase tracking-[0.22em] text-mist">Development</a>
+        <a href="../journal/" class="text-sm uppercase tracking-[0.22em] text-mist">Journal</a>
+        <a href="../get-scouted/" class="text-sm uppercase tracking-[0.22em] text-purewhite">Get Scouted</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-32 md:pt-40 pb-28">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10">
+
+      <!-- Page Header -->
+      <div class="pb-12 border-b border-white/10 mb-14">
+        <span class="font-mono text-[10px] uppercase tracking-[0.28em] text-ash block mb-3">OFFICIAL SCOUTING DESK / ZERO UPFRONT FEES</span>
+        <h1 class="kinetic-title font-serif text-5xl sm:text-6xl md:text-7xl font-light uppercase tracking-[0.06em] text-purewhite" data-lines="GET SCOUTED">GET SCOUTED</h1>
+        <p class="mt-5 max-w-2xl text-sm text-silver leading-relaxed font-light">
+          Submit your natural, unretouched digitals and measurements directly to THE BOARD MODEL MANAGEMENT scouting directors. No professional studio photographs are required.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left Column: Structured Minimal Application Form -->
+        <div class="lg:col-span-7">
+          <form id="scoutApplicationForm" class="space-y-10">
+
+            <!-- Step 1: Personal Details -->
+            <section data-aos="fade-up" class="glass-card p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-purewhite">01 / PERSONAL DETAILS</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash">REQUIRED</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fullName" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Full Name</label>
+                  <input id="fullName" type="text" required placeholder="e.g. Elena Vance" class="apple-input" />
+                </div>
+                <div>
+                  <label for="ageInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Age</label>
+                  <input id="ageInput" type="number" min="14" max="65" required placeholder="e.g. 19" class="apple-input" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="locationInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Location (City, Country)</label>
+                  <input id="locationInput" type="text" required placeholder="e.g. London, UK" class="apple-input" />
+                </div>
+                <div>
+                  <label for="emailInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Email Address</label>
+                  <input id="emailInput" type="email" required placeholder="name@domain.com" class="apple-input" />
+                </div>
+              </div>
+
+              <div>
+                <label for="instagramInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Instagram Handle</label>
+                <input id="instagramInput" type="text" placeholder="@username" class="apple-input" />
+              </div>
+
+              <!-- Dynamic Parental Consent for Applicants Under 18 -->
+              <div id="parentalConsentBox" class="hidden p-5 border border-white/25 bg-pureblack space-y-4">
+                <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-purewhite">Parental / Legal Guardian Consent Required (Under 18)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input id="guardianName" type="text" placeholder="Parent / Guardian Full Name" class="apple-input" />
+                  <input id="guardianEmail" type="email" placeholder="Parent / Guardian Email" class="apple-input" />
+                </div>
+                <label class="flex items-start gap-2.5 text-xs text-silver cursor-pointer">
+                  <input id="guardianCheck" type="checkbox" class="mt-0.5 accent-white" />
+                  <span>I confirm that a parent or legal guardian has reviewed and approved this submission.</span>
+                </label>
+              </div>
+            </section>
+
+            <!-- Step 2: Measurements -->
+            <section data-aos="fade-up" data-aos-delay="100" class="glass-card p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-purewhite">02 / MEASUREMENTS</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash">METRIC (CM / EU)</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="heightInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Height (cm)</label>
+                  <input id="heightInput" type="number" min="150" max="215" required placeholder="179" class="apple-input" />
+                </div>
+                <div>
+                  <label for="waistInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Waist (cm)</label>
+                  <input id="waistInput" type="number" min="45" max="120" required placeholder="60" class="apple-input" />
+                </div>
+                <div>
+                  <label for="bustInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Bust / Chest (cm)</label>
+                  <input id="bustInput" type="number" min="65" max="130" required placeholder="81" class="apple-input" />
+                </div>
+                <div>
+                  <label for="hipsInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Hips (cm)</label>
+                  <input id="hipsInput" type="number" min="65" max="130" placeholder="89" class="apple-input" />
+                </div>
+                <div>
+                  <label for="shoesInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Shoes (EU)</label>
+                  <input id="shoesInput" type="text" required placeholder="39" class="apple-input" />
+                </div>
+                <div>
+                  <label for="divisionSelect" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Board</label>
+                  <select id="divisionSelect" class="apple-input">
+                    <option value="women">Women</option>
+                    <option value="men">Men</option>
+                    <option value="development">Development</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 3: Drag-and-Drop Natural Digitals Uploader -->
+            <section data-aos="fade-up" data-aos-delay="150" class="glass-card p-6 sm:p-8 space-y-6">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-purewhite">03 / NATURAL DIGITALS</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash">MAX 10 MB / IMAGE</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Slot 1: Headshot -->
+                <div class="digital-slot" data-slot="headshot">
+                  <div class="dropzone relative border border-dashed border-white/25 bg-pureblack aspect-[3/4] flex flex-col items-center justify-center p-4 text-center cursor-pointer hover:border-white/60 transition-colors">
+                    <input type="file" accept="image/*" class="slot-input sr-only" aria-label="Upload Headshot" />
+                    <img class="slot-preview hidden absolute inset-0 w-full h-full object-cover grayscale" alt="Headshot preview" />
+                    <div class="slot-placeholder space-y-2 pointer-events-none">
+                      <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-purewhite block">01 / HEADSHOT</span>
+                      <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-ash block">Drag &amp; Drop or Click</span>
+                    </div>
+                    <button type="button" class="slot-remove hidden absolute top-2 right-2 z-20 w-7 h-7 bg-pureblack/85 border border-white/30 font-mono text-xs text-purewhite hover:bg-purewhite hover:text-pureblack transition-colors" aria-label="Remove headshot">&times;</button>
+                  </div>
+                  <div class="slot-meta mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ash truncate">Front — Neutral Expression</div>
+                </div>
+
+                <!-- Slot 2: Profile -->
+                <div class="digital-slot" data-slot="profile">
+                  <div class="dropzone relative border border-dashed border-white/25 bg-pureblack aspect-[3/4] flex flex-col items-center justify-center p-4 text-center cursor-pointer hover:border-white/60 transition-colors">
+                    <input type="file" accept="image/*" class="slot-input sr-only" aria-label="Upload Profile" />
+                    <img class="slot-preview hidden absolute inset-0 w-full h-full object-cover grayscale" alt="Profile preview" />
+                    <div class="slot-placeholder space-y-2 pointer-events-none">
+                      <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-purewhite block">02 / PROFILE</span>
+                      <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-ash block">Drag &amp; Drop or Click</span>
+                    </div>
+                    <button type="button" class="slot-remove hidden absolute top-2 right-2 z-20 w-7 h-7 bg-pureblack/85 border border-white/30 font-mono text-xs text-purewhite hover:bg-purewhite hover:text-pureblack transition-colors" aria-label="Remove profile">&times;</button>
+                  </div>
+                  <div class="slot-meta mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ash truncate">Side Profile — Hair Back</div>
+                </div>
+
+                <!-- Slot 3: Full Body -->
+                <div class="digital-slot" data-slot="fullbody">
+                  <div class="dropzone relative border border-dashed border-white/25 bg-pureblack aspect-[3/4] flex flex-col items-center justify-center p-4 text-center cursor-pointer hover:border-white/60 transition-colors">
+                    <input type="file" accept="image/*" class="slot-input sr-only" aria-label="Upload Full Body" />
+                    <img class="slot-preview hidden absolute inset-0 w-full h-full object-cover grayscale" alt="Full body preview" />
+                    <div class="slot-placeholder space-y-2 pointer-events-none">
+                      <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-purewhite block">03 / FULL BODY</span>
+                      <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-ash block">Drag &amp; Drop or Click</span>
+                    </div>
+                    <button type="button" class="slot-remove hidden absolute top-2 right-2 z-20 w-7 h-7 bg-pureblack/85 border border-white/30 font-mono text-xs text-purewhite hover:bg-purewhite hover:text-pureblack transition-colors" aria-label="Remove full body">&times;</button>
+                  </div>
+                  <div class="slot-meta mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ash truncate">Head-to-Toe — Fitted Attire</div>
+                </div>
+              </div>
+
+              <p id="uploadError" class="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-purewhite border border-white/30 bg-pureblack px-4 py-2.5"></p>
+            </section>
+
+            <!-- Consent & Submit -->
+            <div class="space-y-5">
+              <label class="flex items-start gap-3 text-xs text-silver cursor-pointer">
+                <input type="checkbox" required class="mt-0.5 accent-white" />
+                <span>I agree to the Privacy Policy and confirm that all submitted photographs are natural, unretouched digitals.</span>
+              </label>
+
+              <button type="submit" class="magnetic-btn w-full sm:w-auto px-10 py-4 bg-purewhite text-pureblack font-mono text-[11px] uppercase tracking-[0.24em] hover:bg-mist transition-colors" data-strength="0.28">
+                Submit Application &nearr;
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Confirmation State -->
+          <div id="scoutSuccess" class="hidden glass-card p-10 space-y-5">
+            <span class="font-mono text-[10px] uppercase tracking-[0.28em] text-ash">SUBMISSION LOGGED</span>
+            <h2 class="font-serif text-4xl uppercase tracking-[0.05em] text-purewhite">Application Received</h2>
+            <p class="text-sm text-silver leading-relaxed">
+              Thank you. Your natural digitals and measurements have been forwarded to THE BOARD MODEL MANAGEMENT scouting desk. If selected for a digital casting, our team will contact you solely through an official agency email address.
+            </p>
+            <div class="pt-4">
+              <a href="../index.html" class="inline-block px-7 py-3.5 bg-purewhite text-pureblack font-mono text-[10px] uppercase tracking-[0.22em]">Return Home</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Monochrome Visual Digital Guide & Safety Notice -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <div data-aos="fade-up" class="glass-card p-6 sm:p-8 space-y-6">
+            <div class="border-b border-white/10 pb-4">
+              <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-ash block mb-1">VISUAL GUIDE</span>
+              <h2 class="font-serif text-3xl font-light uppercase tracking-[0.05em] text-purewhite">How To Shoot Natural Digitals</h2>
+            </div>
+
+            <!-- 3-Plate Monochrome Reference Strip -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="space-y-2">
+                <div class="aspect-[3/4] overflow-hidden border border-white/10">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Headshot reference" class="w-full h-full object-cover object-top grayscale contrast-110" loading="lazy" decoding="async" />
+                </div>
+                <span class="block font-mono text-[9px] uppercase tracking-[0.16em] text-silver text-center">01. Headshot</span>
+              </div>
+              <div class="space-y-2">
+                <div class="aspect-[3/4] overflow-hidden border border-white/10">
+                  <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=500&q=80" alt="Profile reference" class="w-full h-full object-cover object-top grayscale contrast-110" loading="lazy" decoding="async" />
+                </div>
+                <span class="block font-mono text-[9px] uppercase tracking-[0.16em] text-silver text-center">02. Profile</span>
+              </div>
+              <div class="space-y-2">
+                <div class="aspect-[3/4] overflow-hidden border border-white/10">
+                  <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Full body reference" class="w-full h-full object-cover object-top grayscale contrast-110" loading="lazy" decoding="async" />
+                </div>
+                <span class="block font-mono text-[9px] uppercase tracking-[0.16em] text-silver text-center">03. Full Body</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3 text-xs text-silver leading-relaxed pt-2">
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[10px] text-purewhite mt-0.5">01</span>
+                <span><strong class="text-purewhite font-medium">Natural Daylight:</strong> Stand facing a bright window against a plain, uncluttered wall. Avoid harsh flash or heavy shadows.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[10px] text-purewhite mt-0.5">02</span>
+                <span><strong class="text-purewhite font-medium">Zero Makeup &amp; No Filters:</strong> Keep skin completely natural, hair pulled back off your face, and do not retouch or crop excessively.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[10px] text-purewhite mt-0.5">03</span>
+                <span><strong class="text-purewhite font-medium">Fitted Monochrome Attire:</strong> Wear a plain black or white fitted top and jeans or tailored trousers so proportions are clear.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="100" class="p-6 border border-white/15 bg-obsidian space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-purewhite">Official Scouting &amp; Anti-Scam Notice</div>
+            <p class="text-xs text-silver leading-relaxed">
+              THE BOARD MODEL MANAGEMENT never charges upfront fees to apply or be scouted, never conducts castings in private residences, and never requests explicit imagery.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-pureblack border-t border-white/10 py-14">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="font-serif text-xl tracking-[0.2em] uppercase text-purewhite">THE BOARD</div>
+        <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mt-1">&copy; <span id="currentYear"></span> THE BOARD MODEL MANAGEMENT</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://instagram.com/theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a href="https://tiktok.com/@theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.73a8.18 8.18 0 0 0 4.78 1.52V6.79a4.85 4.85 0 0 1-1.01-.1z"/></svg>
+        </a>
+        <a href="https://x.com/theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://linkedin.com/company/theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="../js/agency-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', () => {
+        window.THE_BOARD_CORE.initChrome();
+        window.THE_BOARD_CORE.initKineticTitles();
+        window.THE_BOARD_CORE.initMagneticButtons();
+
+        // Under-18 Parental Consent
+        const ageInput = document.getElementById('ageInput');
+        const parentalBox = document.getElementById('parentalConsentBox');
+        const guardianName = document.getElementById('guardianName');
+        const guardianEmail = document.getElementById('guardianEmail');
+        const guardianCheck = document.getElementById('guardianCheck');
+
+        ageInput.addEventListener('input', () => {
+          const age = parseInt(ageInput.value, 10);
+          const isMinor = !isNaN(age) && age < 18;
+          parentalBox.classList.toggle('hidden', !isMinor);
+          guardianName.required = isMinor;
+          guardianEmail.required = isMinor;
+          guardianCheck.required = isMinor;
+        });
+
+        // Drag & Drop Photo Uploader with Instant Preview & Size Validation
+        const MAX_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
+        const uploadError = document.getElementById('uploadError');
+        const defaultMeta = {
+          headshot: 'Front — Neutral Expression',
+          profile: 'Side Profile — Hair Back',
+          fullbody: 'Head-to-Toe — Fitted Attire',
+        };
+
+        document.querySelectorAll('.digital-slot').forEach((slot) => {
+          const slotKey = slot.dataset.slot;
+          const dropzone = slot.querySelector('.dropzone');
+          const input = slot.querySelector('.slot-input');
+          const preview = slot.querySelector('.slot-preview');
+          const placeholder = slot.querySelector('.slot-placeholder');
+          const removeBtn = slot.querySelector('.slot-remove');
+          const meta = slot.querySelector('.slot-meta');
+          let currentObjectUrl = null;
+
+          function clearFile(e) {
+            if (e) e.stopPropagation();
+            if (currentObjectUrl) {
+              URL.revokeObjectURL(currentObjectUrl);
+              currentObjectUrl = null;
+            }
+            input.value = '';
+            preview.src = '';
+            preview.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            removeBtn.classList.add('hidden');
+            meta.textContent = defaultMeta[slotKey];
+          }
+
+          function handleFile(file) {
+            uploadError.classList.add('hidden');
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+              uploadError.textContent = 'Invalid file format. Please upload JPG, PNG, or WEBP images only.';
+              uploadError.classList.remove('hidden');
+              return;
+            }
+
+            if (file.size > MAX_SIZE_BYTES) {
+              uploadError.textContent = `"${file.name}" exceeds the 10 MB limit. Please compress and retry.`;
+              uploadError.classList.remove('hidden');
+              return;
+            }
+
+            if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+            currentObjectUrl = URL.createObjectURL(file);
+            preview.src = currentObjectUrl;
+            preview.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            removeBtn.classList.remove('hidden');
+            meta.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+          }
+
+          dropzone.addEventListener('click', () => input.click());
+          input.addEventListener('change', (e) => handleFile(e.target.files[0]));
+          removeBtn.addEventListener('click', clearFile);
+
+          dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dropzone-active');
+          });
+          dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('dropzone-active');
+          });
+          dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dropzone-active');
+            const file = e.dataTransfer.files[0];
+            handleFile(file);
+          });
+        });
+
+        // Form Submit
+        const form = document.getElementById('scoutApplicationForm');
+        const success = document.getElementById('scoutSuccess');
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          form.classList.add('hidden');
+          success.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

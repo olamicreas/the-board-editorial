@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal | THE BOARD MODEL MANAGEMENT</title>
+  <meta name="description" content="THE BOARD Journal — Agency news, runway recaps, and editorial spotlights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            pureblack: '#000000', obsidian: '#0A0A0A', charcoal: '#171717',
+            graphite: '#262626', ash: '#737373', silver: '#A3A3A3', mist: '#E5E5E5', purewhite: '#FFFFFF',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../css/agency.css" />
+</head>
+<body class="bg-pureblack text-purewhite selection:bg-purewhite selection:text-pureblack">
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
+      <a href="../index.html" class="magnetic-btn flex items-center gap-3 focus:outline-none" data-strength="0.18">
+        <span class="font-serif text-xl md:text-2xl tracking-[0.22em] font-medium text-purewhite">THE BOARD</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+        <a href="../index.html" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Home</a>
+        <a href="../women/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Women</a>
+        <a href="../men/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Men</a>
+        <a href="../development/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Development</a>
+        <a href="../journal/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-purewhite border-b border-purewhite py-2" data-strength="0.24">Journal</a>
+        <a href="../get-scouted/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Get Scouted</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <a href="../get-scouted/" class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-[10px] font-mono uppercase tracking-[0.22em] border border-white/25 hover:bg-purewhite hover:text-pureblack transition-colors duration-300" data-strength="0.28">
+          <span>Apply Now</span><span>&nearr;</span>
+        </a>
+        <button id="mobileMenuToggle" type="button" class="lg:hidden p-2 text-purewhite focus:outline-none" aria-label="Toggle Menu">
+          <div class="w-6 flex flex-col gap-1.5"><span class="block h-px w-full bg-purewhite"></span><span class="block h-px w-4 ml-auto bg-purewhite"></span></div>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-pureblack/95 px-6 py-8">
+      <div class="flex flex-col gap-5">
+        <a href="../index.html" class="text-sm uppercase tracking-[0.22em] text-mist">Home</a>
+        <a href="../women/" class="text-sm uppercase tracking-[0.22em] text-mist">Women</a>
+        <a href="../men/" class="text-sm uppercase tracking-[0.22em] text-mist">Men</a>
+        <a href="../development/" class="text-sm uppercase tracking-[0.22em] text-mist">Development</a>
+        <a href="../journal/" class="text-sm uppercase tracking-[0.22em] text-purewhite">Journal</a>
+        <a href="../get-scouted/" class="text-sm uppercase tracking-[0.22em] text-mist">Get Scouted</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW A: JOURNAL INDEX GRID
+  ========================================================== -->
+  <main id="journalIndexView" class="hidden pt-32 md:pt-40 pb-28">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.28em] text-ash block mb-3">THE BOARD MAGAZINE</span>
+          <h1 class="kinetic-title font-serif text-5xl sm:text-6xl md:text-7xl font-light uppercase tracking-[0.06em] text-purewhite" data-lines="JOURNAL">JOURNAL</h1>
+        </div>
+        <div id="journalCategoryGroup" class="relative inline-flex flex-wrap items-center gap-1 p-1 border border-white/15 bg-obsidian w-fit">
+          <span data-layout-pill class="absolute top-0 left-0 bg-purewhite pointer-events-none z-0"></span>
+          <button type="button" data-layout-tab="all" class="is-active relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-pureblack transition-colors">All</button>
+          <button type="button" data-layout-tab="Runway" class="relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver transition-colors">Runway</button>
+          <button type="button" data-layout-tab="Agency News" class="relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver transition-colors">Agency News</button>
+          <button type="button" data-layout-tab="Spotlight" class="relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver transition-colors">Spotlight</button>
+          <button type="button" data-layout-tab="Editorial" class="relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver transition-colors">Editorial</button>
+        </div>
+      </div>
+
+      <div id="journalGrid" class="mt-14 grid grid-cols-1 md:grid-cols-12 gap-8"></div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW B: ARTICLE READING VIEW (?slug=...)
+  ========================================================== -->
+  <article id="journalArticleView" class="hidden pt-28 md:pt-36 pb-28">
+    <div class="max-w-[1100px] mx-auto px-6 md:px-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <a href="./" class="font-mono text-[10px] uppercase tracking-[0.24em] text-silver hover:text-purewhite transition-colors">&larr; All Dispatches</a>
+        <div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.22em] text-ash">
+          <span id="articleCategory">RUNWAY</span>
+          <span>/</span>
+          <span id="articleDate">NOVEMBER 2026</span>
+          <span>/</span>
+          <span id="articleReadTime">4 MIN READ</span>
+        </div>
+      </div>
+
+      <h1 id="articleTitle" class="kinetic-title font-serif text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-[0.04em] leading-[1.05] text-purewhite mt-10 mb-8"></h1>
+      <p id="articleExcerpt" class="text-base sm:text-lg text-mist/85 font-light leading-relaxed max-w-3xl mb-12"></p>
+    </div>
+
+    <!-- Full-Bleed Monochrome Hero Image -->
+    <div class="w-full max-w-[1440px] mx-auto px-0 sm:px-6 md:px-10 mb-14">
+      <div class="aspect-[16/9] overflow-hidden border-y sm:border border-white/10">
+        <img id="articleHeroImg" src="" alt="" class="w-full h-full object-cover object-center grayscale contrast-110" decoding="async" />
+      </div>
+    </div>
+
+    <!-- Body Copy & Pull Quote -->
+    <div class="max-w-[780px] mx-auto px-6">
+      <blockquote id="articlePullQuote" class="my-10 pl-6 sm:pl-8 border-l-2 border-purewhite font-serif italic text-2xl sm:text-3xl text-purewhite leading-snug"></blockquote>
+      <div id="articleBody" class="space-y-6 text-sm sm:text-base text-silver leading-relaxed font-light"></div>
+
+      <!-- More From The Journal -->
+      <div class="mt-20 pt-12 border-t border-white/10">
+        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-ash block mb-6">MORE FROM THE JOURNAL</span>
+        <div id="relatedArticles" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+      </div>
+    </div>
+  </article>
+
+  <footer class="bg-pureblack border-t border-white/10 py-14">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="font-serif text-xl tracking-[0.2em] uppercase text-purewhite">THE BOARD</div>
+        <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mt-1">&copy; <span id="currentYear"></span> THE BOARD MODEL MANAGEMENT</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://instagram.com/theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a href="https://tiktok.com/@theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.73a8.18 8.18 0 0 0 4.78 1.52V6.79a4.85 4.85 0 0 1-1.01-.1z"/></svg>
+        </a>
+        <a href="https://x.com/theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://linkedin.com/company/theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="../js/agency-data.js"></script>
+  <script src="../js/agency-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const articles = window.THE_BOARD_DATA ? window.THE_BOARD_DATA.journalArticles : [];
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get('slug');
+
+        const indexView = document.getElementById('journalIndexView');
+        const articleView = document.getElementById('journalArticleView');
+
+        if (slug) {
+          const article = articles.find((a) => a.slug === slug) || articles[0];
+          if (article) {
+            document.title = `${article.title} | THE BOARD Journal`;
+            articleView.classList.remove('hidden');
+
+            document.getElementById('articleCategory').textContent = article.category.toUpperCase();
+            document.getElementById('articleDate').textContent = article.date;
+            document.getElementById('articleReadTime').textContent = article.readTime;
+
+            const titleEl = document.getElementById('articleTitle');
+            titleEl.dataset.lines = article.title;
+            titleEl.textContent = article.title;
+
+            document.getElementById('articleExcerpt').textContent = article.excerpt;
+            const heroImg = document.getElementById('articleHeroImg');
+            heroImg.src = article.heroImg;
+            heroImg.alt = article.title;
+            document.getElementById('articlePullQuote').textContent = `"${article.pullQuote}"`;
+            document.getElementById('articleBody').innerHTML = article.body.map((p) => `<p>${p}</p>`).join('');
+
+            const related = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
+            document.getElementById('relatedArticles').innerHTML = related
+              .map(
+                (r) => `
+                <a href="./?slug=${encodeURIComponent(r.slug)}" class="glass-card p-6 group block">
+                  <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-ash block mb-2">${r.category} / ${r.date}</span>
+                  <h3 class="font-serif text-2xl font-light uppercase tracking-[0.04em] text-purewhite group-hover:text-mist transition-colors">${r.title}</h3>
+                </a>`
+              )
+              .join('');
+          }
+        } else {
+          indexView.classList.remove('hidden');
+          const grid = document.getElementById('journalGrid');
+
+          function renderArticles(category) {
+            const list = category === 'all' ? articles : articles.filter((a) => a.category === category);
+            grid.innerHTML = list
+              .map((a, idx) => {
+                const span = idx === 0 && category === 'all' ? 'md:col-span-12' : 'md:col-span-6';
+                const aspect = idx === 0 && category === 'all' ? 'aspect-[16/9] md:aspect-[21/9]' : 'aspect-[16/10]';
+                return `
+                  <a href="./?slug=${encodeURIComponent(a.slug)}" class="glass-card ${span} group overflow-hidden block grid-item-enter" style="animation-delay: ${idx * 60}ms">
+                    <div class="relative ${aspect} overflow-hidden">
+                      <img src="${a.heroImg}" alt="${a.title}" class="w-full h-full object-cover grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" decoding="async" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-pureblack/90 via-pureblack/25 to-transparent"></div>
+                      <div class="absolute top-5 left-5">
+                        <span class="glass-pill px-3 py-1 font-mono text-[9px] uppercase tracking-[0.22em] text-mist">${a.category}</span>
+                      </div>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-col justify-between gap-4">
+                      <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-ash">${a.date} / ${a.readTime}</div>
+                      <h2 class="font-serif text-3xl md:text-4xl font-light uppercase tracking-[0.04em] text-purewhite leading-tight">${a.title}</h2>
+                      <p class="text-xs sm:text-sm text-silver leading-relaxed font-light max-w-2xl">${a.excerpt}</p>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-mist group-hover:text-purewhite">Read Dispatch &rarr;</span>
+                    </div>
+                  </a>`;
+              })
+              .join('');
+          }
+
+          window.THE_BOARD_CORE.initLayoutIdGroup(document.getElementById('journalCategoryGroup'), (cat) => {
+            renderArticles(cat);
+          });
+          renderArticles('all');
+        }
+
+        window.THE_BOARD_CORE.initChrome();
+        window.THE_BOARD_CORE.initKineticTitles();
+        window.THE_BOARD_CORE.initMagneticButtons();
+      });
+    })();
+  </script>
+</body>
+</html>

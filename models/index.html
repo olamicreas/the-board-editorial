@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Profile | THE BOARD MODEL MANAGEMENT</title>
+  <meta name="description" content="Talent portfolio, measurements, digitals, and campaign archive — THE BOARD MODEL MANAGEMENT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            pureblack: '#000000', obsidian: '#0A0A0A', charcoal: '#171717',
+            graphite: '#262626', ash: '#737373', silver: '#A3A3A3', mist: '#E5E5E5', purewhite: '#FFFFFF',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../css/agency.css" />
+</head>
+<body class="bg-pureblack text-purewhite selection:bg-purewhite selection:text-pureblack">
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
+      <a href="../index.html" class="magnetic-btn flex items-center gap-3 focus:outline-none" data-strength="0.18">
+        <span class="font-serif text-xl md:text-2xl tracking-[0.22em] font-medium text-purewhite">THE BOARD</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+        <a href="../index.html" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Home</a>
+        <a href="../women/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Women</a>
+        <a href="../men/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Men</a>
+        <a href="../development/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Development</a>
+        <a href="../journal/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Journal</a>
+        <a href="../get-scouted/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Get Scouted</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <button id="bookHeaderBtn" type="button" class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-[10px] font-mono uppercase tracking-[0.22em] border border-white/25 hover:bg-purewhite hover:text-pureblack transition-colors duration-300" data-strength="0.28">
+          <span>Book Model</span><span>&nearr;</span>
+        </button>
+        <button id="mobileMenuToggle" type="button" class="lg:hidden p-2 text-purewhite focus:outline-none" aria-label="Toggle Menu">
+          <div class="w-6 flex flex-col gap-1.5"><span class="block h-px w-full bg-purewhite"></span><span class="block h-px w-4 ml-auto bg-purewhite"></span></div>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-pureblack/95 px-6 py-8">
+      <div class="flex flex-col gap-5">
+        <a href="../index.html" class="text-sm uppercase tracking-[0.22em] text-mist">Home</a>
+        <a href="../women/" class="text-sm uppercase tracking-[0.22em] text-mist">Women</a>
+        <a href="../men/" class="text-sm uppercase tracking-[0.22em] text-mist">Men</a>
+        <a href="../development/" class="text-sm uppercase tracking-[0.22em] text-mist">Development</a>
+        <a href="../journal/" class="text-sm uppercase tracking-[0.22em] text-mist">Journal</a>
+        <a href="../get-scouted/" class="text-sm uppercase tracking-[0.22em] text-mist">Get Scouted</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 md:pt-36 pb-28">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left Sticky Spec & Bio Column -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
+          <div class="flex items-center justify-between border-b border-white/10 pb-5">
+            <a id="backToDivision" href="../women/" class="font-mono text-[10px] uppercase tracking-[0.24em] text-silver hover:text-purewhite transition-colors">&larr; Back to Board</a>
+            <span id="modelDivisionLabel" class="font-mono text-[10px] uppercase tracking-[0.24em] text-ash">WOMEN / MAIN BOARD</span>
+          </div>
+
+          <div>
+            <h1 id="modelName" class="kinetic-title font-serif text-5xl sm:text-6xl lg:text-7xl font-light uppercase tracking-[0.05em] text-purewhite leading-none" data-lines="ELENA V.">ELENA V.</h1>
+            <p id="modelBio" class="mt-6 text-sm text-silver leading-relaxed font-light"></p>
+          </div>
+
+          <!-- Measurement Specs Grid -->
+          <div id="modelSpecsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 p-5 border border-white/10 bg-obsidian"></div>
+
+          <!-- Selected Credits -->
+          <div>
+            <h2 class="font-mono text-[10px] uppercase tracking-[0.26em] text-ash mb-3">Selected Credits</h2>
+            <ul id="modelCredits" class="space-y-2 text-xs text-mist font-light"></ul>
+          </div>
+
+          <!-- Book Model Magnetic CTA -->
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button id="bookModelBtn" type="button" class="magnetic-btn px-8 py-4 bg-purewhite text-pureblack font-mono text-[11px] uppercase tracking-[0.24em] hover:bg-mist transition-colors" data-strength="0.3">
+              Book Model &nearr;
+            </button>
+            <a id="downloadCompCard" href="mailto:bookings@theboardmodels.com" class="px-6 py-4 border border-white/20 font-mono text-[10px] uppercase tracking-[0.22em] text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+              Direct Desk
+            </a>
+          </div>
+        </aside>
+
+        <!-- Right Tabbed Media Gallery -->
+        <section class="lg:col-span-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+            <div id="galleryTabGroup" class="relative inline-flex items-center gap-1 p-1 border border-white/15 bg-obsidian w-fit">
+              <span data-layout-pill class="absolute top-0 left-0 bg-purewhite pointer-events-none z-0"></span>
+              <button type="button" data-layout-tab="portfolio" class="is-active relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-pureblack transition-colors">Portfolio</button>
+              <button type="button" data-layout-tab="digitals" class="relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver transition-colors">Digitals</button>
+              <button type="button" data-layout-tab="campaigns" class="relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver transition-colors">Campaigns</button>
+            </div>
+            <span id="galleryCount" class="font-mono text-[10px] uppercase tracking-[0.22em] text-ash">00 PLATES</span>
+          </div>
+
+          <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Full-Screen Lightbox Viewer -->
+  <div id="lightboxOverlay" class="modal-overlay fixed inset-0 z-[70] bg-pureblack/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <div class="flex items-center justify-between">
+      <span id="lightboxCounter" class="font-mono text-[11px] uppercase tracking-[0.24em] text-silver">01 / 04</span>
+      <button id="lightboxClose" type="button" class="w-10 h-10 border border-white/20 flex items-center justify-center font-mono text-sm text-mist hover:text-purewhite hover:border-white/50 transition-colors" aria-label="Close Lightbox">&times;</button>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center my-4 min-h-0">
+      <button id="lightboxPrev" type="button" class="hidden sm:flex w-11 h-11 border border-white/20 items-center justify-center text-purewhite hover:bg-purewhite hover:text-pureblack transition-colors mr-4 shrink-0" aria-label="Previous image">&larr;</button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[75vh] max-w-full object-contain grayscale contrast-110 select-none" />
+      <button id="lightboxNext" type="button" class="hidden sm:flex w-11 h-11 border border-white/20 items-center justify-center text-purewhite hover:bg-purewhite hover:text-pureblack transition-colors ml-4 shrink-0" aria-label="Next image">&rarr;</button>
+    </div>
+
+    <div class="flex items-center justify-between gap-4">
+      <p id="lightboxCaption" class="font-mono text-[10px] uppercase tracking-[0.22em] text-silver"></p>
+      <div class="flex sm:hidden items-center gap-2">
+        <button id="lightboxPrevMobile" type="button" class="px-4 py-2 border border-white/20 font-mono text-xs text-purewhite">&larr;</button>
+        <button id="lightboxNextMobile" type="button" class="px-4 py-2 border border-white/20 font-mono text-xs text-purewhite">&rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Inquiry Modal -->
+  <div id="bookingModal" class="modal-overlay fixed inset-0 z-[65] bg-pureblack/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+    <div class="modal-panel glass-card w-full max-w-xl p-6 sm:p-10 relative">
+      <button id="bookingClose" type="button" class="absolute top-5 right-5 w-9 h-9 border border-white/15 flex items-center justify-center font-mono text-xs text-silver hover:text-purewhite" aria-label="Close booking modal">&times;</button>
+      <div id="bookingModalBody">
+        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-ash">DIRECT BOOKING REQUEST</span>
+        <h2 id="bookingTitle" class="font-serif text-3xl sm:text-4xl uppercase tracking-[0.05em] mt-2 mb-5">Book Talent</h2>
+        <form id="bookingForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" required placeholder="Client / Production Name" class="w-full bg-pureblack border border-white/15 px-4 py-3 text-xs text-purewhite placeholder:text-ash focus:outline-none focus:border-purewhite" />
+            <input type="email" required placeholder="Work Email" class="w-full bg-pureblack border border-white/15 px-4 py-3 text-xs text-purewhite placeholder:text-ash focus:outline-none focus:border-purewhite" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" required placeholder="Shoot / Show Dates" class="w-full bg-pureblack border border-white/15 px-4 py-3 text-xs text-purewhite placeholder:text-ash focus:outline-none focus:border-purewhite" />
+            <input type="text" required placeholder="Location (e.g. Paris, Milan)" class="w-full bg-pureblack border border-white/15 px-4 py-3 text-xs text-purewhite placeholder:text-ash focus:outline-none focus:border-purewhite" />
+          </div>
+          <textarea rows="3" required placeholder="Usage, Call Time &amp; Brief" class="w-full bg-pureblack border border-white/15 px-4 py-3 text-xs text-purewhite placeholder:text-ash focus:outline-none focus:border-purewhite"></textarea>
+          <button type="submit" class="w-full py-3.5 bg-purewhite text-pureblack font-mono text-[11px] uppercase tracking-[0.24em] hover:bg-mist transition-colors">Send Booking Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-pureblack border-t border-white/10 py-14">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="font-serif text-xl tracking-[0.2em] uppercase text-purewhite">THE BOARD</div>
+        <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mt-1">&copy; <span id="currentYear"></span> THE BOARD MODEL MANAGEMENT</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://instagram.com/theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a href="https://tiktok.com/@theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.73a8.18 8.18 0 0 0 4.78 1.52V6.79a4.85 4.85 0 0 1-1.01-.1z"/></svg>
+        </a>
+        <a href="https://x.com/theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://linkedin.com/company/theboardmodels" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 border border-white/15 flex items-center justify-center text-silver hover:text-purewhite hover:border-white/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="../js/agency-data.js"></script>
+  <script src="../js/agency-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get('slug') || 'elena-v';
+        const models = window.THE_BOARD_DATA ? window.THE_BOARD_DATA.models : [];
+        const model = models.find((m) => m.slug === slug) || models[0];
+        if (!model) return;
+
+        document.title = `${model.name} | THE BOARD MODEL MANAGEMENT`;
+
+        const backLink = document.getElementById('backToDivision');
+        backLink.href = `../${model.division}/`;
+        backLink.textContent = `← Back to ${model.division.charAt(0).toUpperCase() + model.division.slice(1)}`;
+
+        document.getElementById('modelDivisionLabel').textContent = model.boardLabel;
+
+        const nameEl = document.getElementById('modelName');
+        nameEl.dataset.lines = model.name.toUpperCase();
+        nameEl.textContent = model.name.toUpperCase();
+
+        document.getElementById('modelBio').textContent = model.bio;
+
+        const specsGrid = document.getElementById('modelSpecsGrid');
+        specsGrid.innerHTML = Object.entries(model.specs)
+          .map(
+            ([label, val]) => `
+            <div>
+              <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-ash block mb-1">${label}</span>
+              <span class="font-mono text-xs text-purewhite tracking-[0.06em]">${val}</span>
+            </div>`
+          )
+          .join('');
+
+        const creditsEl = document.getElementById('modelCredits');
+        creditsEl.innerHTML = model.credits
+          .map((c) => `<li class="flex items-center gap-2"><span class="w-1 h-1 bg-silver rounded-full"></span><span>${c}</span></li>`)
+          .join('');
+
+        document.getElementById('downloadCompCard').href = `mailto:bookings@theboardmodels.com?subject=${encodeURIComponent('Booking Inquiry - ' + model.name)}`;
+        document.getElementById('bookingTitle').textContent = `Book ${model.name}`;
+
+        // Lightbox State
+        let activeMedia = [];
+        let lightboxIndex = 0;
+
+        const lightboxOverlay = document.getElementById('lightboxOverlay');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+
+        function showLightbox(idx) {
+          if (!activeMedia.length) return;
+          lightboxIndex = (idx + activeMedia.length) % activeMedia.length;
+          const item = activeMedia[lightboxIndex];
+          lightboxImg.src = item.src;
+          lightboxImg.alt = item.caption;
+          lightboxCaption.textContent = item.caption;
+          lightboxCounter.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(activeMedia.length).padStart(2, '0')}`;
+          lightboxOverlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          lightboxOverlay.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+        document.getElementById('lightboxPrev').addEventListener('click', () => showLightbox(lightboxIndex - 1));
+        document.getElementById('lightboxNext').addEventListener('click', () => showLightbox(lightboxIndex + 1));
+        document.getElementById('lightboxPrevMobile').addEventListener('click', () => showLightbox(lightboxIndex - 1));
+        document.getElementById('lightboxNextMobile').addEventListener('click', () => showLightbox(lightboxIndex + 1));
+        lightboxOverlay.addEventListener('click', (e) => {
+          if (e.target === lightboxOverlay) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (!lightboxOverlay.classList.contains('open')) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
+          if (e.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
+        });
+
+        // Tabbed Media Gallery
+        const galleryGrid = document.getElementById('galleryGrid');
+        const galleryCount = document.getElementById('galleryCount');
+
+        function renderGallery(tabKey) {
+          activeMedia = model.gallery[tabKey] || [];
+          galleryCount.textContent = `${String(activeMedia.length).padStart(2, '0')} PLATES`;
+
+          galleryGrid.innerHTML = activeMedia
+            .map(
+              (item, idx) => `
+              <button type="button" data-lightbox-index="${idx}" class="glass-card group relative overflow-hidden aspect-[3/4] text-left cursor-pointer grid-item-enter" style="animation-delay: ${idx * 60}ms">
+                <img src="${item.src}" alt="${item.caption}" class="w-full h-full object-cover object-top grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" decoding="async" />
+                <div class="absolute inset-0 bg-gradient-to-t from-pureblack/80 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-mist">${item.caption}</span>
+                  <span class="font-mono text-[10px] text-silver group-hover:text-purewhite">+</span>
+                </div>
+              </button>`
+            )
+            .join('');
+
+          galleryGrid.querySelectorAll('[data-lightbox-index]').forEach((btn) => {
+            btn.addEventListener('click', () => showLightbox(parseInt(btn.dataset.lightboxIndex, 10)));
+          });
+        }
+
+        // Booking Modal
+        const bookingModal = document.getElementById('bookingModal');
+        const openBooking = () => {
+          bookingModal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        };
+        const closeBooking = () => {
+          bookingModal.classList.remove('open');
+          document.body.style.overflow = '';
+        };
+        document.getElementById('bookModelBtn').addEventListener('click', openBooking);
+        document.getElementById('bookHeaderBtn').addEventListener('click', openBooking);
+        document.getElementById('bookingClose').addEventListener('click', closeBooking);
+        bookingModal.addEventListener('click', (e) => {
+          if (e.target === bookingModal) closeBooking();
+        });
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('bookingModalBody').innerHTML = `
+            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-ash">REQUEST LOGGED</span>
+            <h2 class="font-serif text-3xl uppercase tracking-[0.06em] mt-2 mb-4">Booking Inquiry Sent</h2>
+            <p class="text-sm text-silver leading-relaxed">
+              Our booking desk has received your request for ${model.name} and will respond with availability and package rates shortly.
+            </p>
+          `;
+        });
+
+        // Init Core + LayoutId Gallery Tabs
+        window.THE_BOARD_CORE.initChrome();
+        window.THE_BOARD_CORE.initKineticTitles();
+        window.THE_BOARD_CORE.initMagneticButtons();
+        window.THE_BOARD_CORE.initLayoutIdGroup(document.getElementById('galleryTabGroup'), (tab) => {
+          renderGallery(tab);
+        });
+
+        renderGallery('portfolio');
+      });
+    })();
+  </script>
+</body>
+</html>
