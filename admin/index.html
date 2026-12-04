@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agency CMS | THE BOARD MODEL MANAGEMENT</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="../assets/tb-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            pureblack: '#000000', obsidian: '#0A0A0A', charcoal: '#171717',
+            graphite: '#262626', ash: '#737373', silver: '#A3A3A3', mist: '#E5E5E5', purewhite: '#FFFFFF',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../css/agency.css" />
+  <style>
+    .cms-input {
+      width: 100%;
+      background-color: #050505;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.7rem 0.9rem;
+      font-size: 0.8125rem;
+      color: #ffffff;
+    }
+    .cms-input:focus {
+      outline: none;
+      border-color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-pureblack text-purewhite selection:bg-purewhite selection:text-pureblack">
+
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-3 focus:outline-none">
+        <img src="../assets/tb-logo.png" alt="THE BOARD" class="h-6 md:h-7 w-auto invert" />
+        <span class="w-px h-5 bg-white/20 hidden sm:block"></span>
+        <span class="font-serif text-lg md:text-xl tracking-[0.2em] font-medium text-purewhite">THE BOARD / CMS</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-4 py-2 border border-white/20 font-mono text-[10px] uppercase tracking-[0.2em] text-mist hover:bg-purewhite hover:text-pureblack transition-colors">View Live Site &nearr;</a>
+        <button id="cmsResetBtn" type="button" class="px-4 py-2 border border-white/15 font-mono text-[10px] uppercase tracking-[0.2em] text-ash hover:text-purewhite transition-colors">Reset Defaults</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 md:pt-36 pb-24">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 space-y-10">
+
+      <!-- CMS Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-ash block mb-2">AGENCY CONTENT MANAGEMENT</span>
+          <h1 class="font-serif text-4xl sm:text-5xl font-light uppercase tracking-[0.05em] text-purewhite">THE BOARD CMS</h1>
+        </div>
+        <div id="cmsTabGroup" class="relative inline-flex flex-wrap items-center gap-1 p-1 border border-white/15 bg-obsidian">
+          <span data-layout-pill class="absolute top-0 left-0 bg-purewhite pointer-events-none z-0"></span>
+          <button type="button" data-layout-tab="models" class="is-active relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-pureblack">Models (4 Boards)</button>
+          <button type="button" data-layout-tab="hero" class="relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver">Hero Media</button>
+          <button type="button" data-layout-tab="journal" class="relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver">Journal</button>
+          <button type="button" data-layout-tab="submissions" class="relative z-10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver">Scouting &amp; Contact</button>
+        </div>
+      </div>
+
+      <div id="cmsToast" class="hidden p-4 border border-white/30 bg-obsidian font-mono text-[11px] uppercase tracking-[0.2em] text-purewhite"></div>
+
+      <!-- TAB 1: MODELS -->
+      <section id="panel-models" class="cms-panel grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 glass-card p-6 sm:p-8 space-y-4">
+          <h2 class="font-serif text-2xl uppercase tracking-[0.05em] text-purewhite border-b border-white/10 pb-3">Add Model</h2>
+          <form id="addModelForm" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <input id="mName" type="text" required placeholder="Model Name (e.g. Mariama J.)" class="cms-input" />
+              <select id="mDivision" required class="cms-input">
+                <option value="women">Women</option>
+                <option value="men">Men</option>
+                <option value="development">Development / New Faces</option>
+                <option value="gambia">Gambia</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <input id="mHeight" type="number" required placeholder="Height cm (179)" class="cms-input" />
+              <input id="mWaist" type="text" required placeholder="Waist (60 cm)" class="cms-input" />
+              <input id="mShoes" type="text" required placeholder="Shoes (39 EU)" class="cms-input" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <input id="mHair" type="text" required placeholder="Hair (Black)" class="cms-input" />
+              <input id="mEyes" type="text" required placeholder="Eyes (Brown)" class="cms-input" />
+            </div>
+            <input id="mPrimaryImg" type="url" required placeholder="Primary Photo URL (https://...)" class="cms-input" />
+            <input id="mSecondaryImg" type="url" placeholder="Hover Look / Digital URL (optional)" class="cms-input" />
+            <input id="mVideoUrl" type="url" placeholder="Video Clip MP4 URL (optional)" class="cms-input" />
+            <textarea id="mBio" rows="2" placeholder="Short editorial bio" class="cms-input"></textarea>
+            <button type="submit" class="w-full py-3 bg-purewhite text-pureblack font-mono text-[10px] uppercase tracking-[0.22em] hover:bg-mist">Save Model to Board</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 glass-card p-6 sm:p-8">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+            <h2 class="font-serif text-2xl uppercase tracking-[0.05em] text-purewhite">Active Roster</h2>
+            <span id="rosterTotal" class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash"></span>
+          </div>
+          <div id="cmsModelsList" class="divide-y divide-white/10 max-h-[600px] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: HERO MEDIA -->
+      <section id="panel-hero" class="cms-panel hidden glass-card p-6 sm:p-8 max-w-3xl space-y-5">
+        <h2 class="font-serif text-2xl uppercase tracking-[0.05em] text-purewhite border-b border-white/10 pb-3">Homepage Hero Media Configuration</h2>
+        <form id="heroConfigForm" class="space-y-4">
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Hero Display Mode</label>
+            <select id="hMode" class="cms-input">
+              <option value="portrait">Editorial Stone-Grey Founder Portrait (Default)</option>
+              <option value="video">Auto-Playing Muted Looping Background Video</option>
+              <option value="slideshow">Rotating High-Res Campaign Photo Showcase</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Looping Background Video URL (MP4)</label>
+            <input id="hVideoUrl" type="url" class="cms-input" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Campaign Slideshow Image URLs (one per line)</label>
+            <textarea id="hSlideshow" rows="4" class="cms-input font-mono text-xs"></textarea>
+          </div>
+          <button type="submit" class="px-8 py-3.5 bg-purewhite text-pureblack font-mono text-[10px] uppercase tracking-[0.22em] hover:bg-mist">Update Homepage Hero</button>
+        </form>
+      </section>
+
+      <!-- TAB 3: JOURNAL -->
+      <section id="panel-journal" class="cms-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 glass-card p-6 sm:p-8 space-y-4">
+          <h2 class="font-serif text-2xl uppercase tracking-[0.05em] text-purewhite border-b border-white/10 pb-3">Publish Journal Article</h2>
+          <form id="addJournalForm" class="space-y-3">
+            <input id="jTitle" type="text" required placeholder="Headline" class="cms-input" />
+            <div class="grid grid-cols-2 gap-3">
+              <select id="jCategory" class="cms-input">
+                <option value="Runway">Runway</option>
+                <option value="Agency News">Agency News</option>
+                <option value="Spotlight">Spotlight</option>
+                <option value="Editorial">Editorial</option>
+              </select>
+              <input id="jDate" type="text" value="DECEMBER 2026" class="cms-input" />
+            </div>
+            <input id="jHeroImg" type="url" required placeholder="Hero Image URL (https://...)" class="cms-input" />
+            <input id="jPullQuote" type="text" placeholder="Editorial Pull Quote" class="cms-input" />
+            <textarea id="jBody" rows="4" required placeholder="Article body paragraphs (separate paragraphs with blank line)" class="cms-input"></textarea>
+            <button type="submit" class="w-full py-3 bg-purewhite text-pureblack font-mono text-[10px] uppercase tracking-[0.22em] hover:bg-mist">Publish Dispatch</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 glass-card p-6 sm:p-8">
+          <h2 class="font-serif text-2xl uppercase tracking-[0.05em] text-purewhite border-b border-white/10 pb-3 mb-4">Published Articles</h2>
+          <div id="cmsJournalList" class="divide-y divide-white/10"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SUBMISSIONS -->
+      <section id="panel-submissions" class="cms-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="glass-card p-6 sm:p-8">
+          <h2 class="font-serif text-2xl uppercase tracking-[0.05em] text-purewhite border-b border-white/10 pb-3 mb-4">Get Scouted Applications</h2>
+          <div id="cmsScoutList" class="space-y-4"></div>
+        </div>
+        <div class="glass-card p-6 sm:p-8">
+          <h2 class="font-serif text-2xl uppercase tracking-[0.05em] text-purewhite border-b border-white/10 pb-3 mb-4">Contact Enquiries</h2>
+          <div id="cmsEnquiryList" class="space-y-4"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="../js/agency-data.js"></script>
+  <script src="../js/agency-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const data = window.THE_BOARD_DATA;
+        const toast = document.getElementById('cmsToast');
+
+        function notify(msg) {
+          toast.textContent = msg;
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function saveOverride() {
+          localStorage.setItem('theboard_cms_override', JSON.stringify({
+            heroConfig: data.heroConfig,
+            models: data.models,
+            journalArticles: data.journalArticles
+          }));
+        }
+
+        function renderModels() {
+          document.getElementById('rosterTotal').textContent = `${data.models.length} MODELS`;
+          const list = document.getElementById('cmsModelsList');
+          list.innerHTML = data.models.map((m, i) => `
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${m.primaryImg}" alt="${m.name}" class="w-10 h-12 object-cover grayscale shrink-0" />
+                <div class="min-w-0">
+                  <div class="font-serif text-lg text-purewhite truncate">${m.name}</div>
+                  <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-ash">${m.division} / ${m.heightCm} CM / ${m.availability}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <a href="../models/?slug=${encodeURIComponent(m.slug)}" class="font-mono text-[10px] uppercase tracking-[0.18em] text-silver hover:text-purewhite">View</a>
+                <button type="button" data-del-model="${i}" class="font-mono text-[10px] uppercase tracking-[0.18em] text-ash hover:text-purewhite">Remove</button>
+              </div>
+            </div>
+          `).join('');
+
+          list.querySelectorAll('[data-del-model]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              data.models.splice(parseInt(btn.dataset.delModel, 10), 1);
+              saveOverride();
+              renderModels();
+              notify('Model removed from roster.');
+            });
+          });
+        }
+
+        document.getElementById('addModelForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('mName').value.trim();
+          const division = document.getElementById('mDivision').value;
+          const heightCm = parseInt(document.getElementById('mHeight').value, 10) || 178;
+          const waist = document.getElementById('mWaist').value.trim();
+          const shoes = document.getElementById('mShoes').value.trim();
+          const hair = document.getElementById('mHair').value.trim();
+          const eyes = document.getElementById('mEyes').value.trim();
+          const primaryImg = document.getElementById('mPrimaryImg').value.trim();
+          const secondaryImg = document.getElementById('mSecondaryImg').value.trim() || primaryImg;
+          const videoUrl = document.getElementById('mVideoUrl').value.trim();
+          const bio = document.getElementById('mBio').value.trim() || 'Represented by THE BOARD MODEL MANAGEMENT.';
+
+          const boardLabels = {
+            women: 'WOMEN / MAIN BOARD',
+            men: 'MEN / MAIN BOARD',
+            development: 'DEVELOPMENT / NEW FACES',
+            gambia: 'GAMBIA / BANJUL BOARD'
+          };
+
+          data.models.unshift({
+            slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-3),
+            name,
+            division,
+            boardLabel: boardLabels[division],
+            heightCm,
+            specs: {
+              Height: `${heightCm} cm`,
+              [division === 'men' ? 'Chest' : 'Bust']: division === 'men' ? '95 cm' : '81 cm',
+              Waist: waist,
+              Hips: '89 cm',
+              Shoes: shoes,
+              Eyes: eyes,
+              Hair: hair,
+              Availability: 'Available'
+            },
+            hair,
+            eyes,
+            availability: 'Available',
+            primaryImg,
+            secondaryImg,
+            bio,
+            credits: ['THE BOARD Official Roster'],
+            gallery: {
+              portfolio: [{ src: primaryImg, caption: `${name} — Portfolio` }],
+              digitals: [{ src: secondaryImg, caption: `${name} — Digital` }],
+              campaigns: [],
+              videos: videoUrl ? [{ src: videoUrl, poster: primaryImg, caption: `${name} — Motion Reel` }] : []
+            }
+          });
+          saveOverride();
+          renderModels();
+          e.target.reset();
+          notify(`Added ${name} to ${division.toUpperCase()} board.`);
+        });
+
+        // Hero Config
+        document.getElementById('hMode').value = data.heroConfig.mode || 'portrait';
+        document.getElementById('hVideoUrl').value = data.heroConfig.videoUrl || '';
+        document.getElementById('hSlideshow').value = (data.heroConfig.slideshowImages || []).join('\n');
+
+        document.getElementById('heroConfigForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          data.heroConfig.mode = document.getElementById('hMode').value;
+          data.heroConfig.videoUrl = document.getElementById('hVideoUrl').value.trim();
+          data.heroConfig.slideshowImages = document.getElementById('hSlideshow').value.split('\n').map((s) => s.trim()).filter(Boolean);
+          saveOverride();
+          notify(`Homepage hero updated to "${data.heroConfig.mode}" mode.`);
+        });
+
+        // Journal
+        function renderJournal() {
+          const list = document.getElementById('cmsJournalList');
+          list.innerHTML = data.journalArticles.map((a, i) => `
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <div>
+                <div class="font-serif text-lg text-purewhite">${a.title}</div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-ash">${a.category} / ${a.date}</div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <a href="../journal/?slug=${encodeURIComponent(a.slug)}" class="font-mono text-[10px] uppercase tracking-[0.18em] text-silver hover:text-purewhite">Read</a>
+                <button type="button" data-del-article="${i}" class="font-mono text-[10px] uppercase tracking-[0.18em] text-ash hover:text-purewhite">Delete</button>
+              </div>
+            </div>
+          `).join('');
+          list.querySelectorAll('[data-del-article]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              data.journalArticles.splice(parseInt(btn.dataset.delArticle, 10), 1);
+              saveOverride();
+              renderJournal();
+              notify('Article deleted.');
+            });
+          });
+        }
+
+        document.getElementById('addJournalForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('jTitle').value.trim();
+          const paragraphs = document.getElementById('jBody').value.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+          data.journalArticles.unshift({
+            slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40),
+            category: document.getElementById('jCategory').value,
+            date: document.getElementById('jDate').value.trim().toUpperCase(),
+            readTime: '3 MIN READ',
+            title,
+            excerpt: paragraphs[0] || title,
+            heroImg: document.getElementById('jHeroImg').value.trim(),
+            pullQuote: document.getElementById('jPullQuote').value.trim() || title,
+            body: paragraphs
+          });
+          saveOverride();
+          renderJournal();
+          e.target.reset();
+          notify('Journal dispatch published.');
+        });
+
+        // Submissions & Enquiries
+        function renderSubmissions() {
+          const scouts = JSON.parse(localStorage.getItem('theboard_cms_submissions') || '[]');
+          const enquiries = JSON.parse(localStorage.getItem('theboard_cms_enquiries') || '[]');
+
+          document.getElementById('cmsScoutList').innerHTML = scouts.length
+            ? scouts.map((s) => `
+              <div class="p-4 border border-white/10 bg-pureblack space-y-1">
+                <div class="font-serif text-xl text-purewhite">${s.fullName} (${s.age})</div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-silver">${s.division} / ${s.height} CM / ${s.location}</div>
+                <div class="text-xs text-ash">${s.email} &bull; ${s.phone || ''} ${s.instagram ? '&bull; ' + s.instagram : ''}</div>
+              </div>`).join('')
+            : '<p class="text-xs text-ash">No Get Scouted applications submitted in this browser yet.</p>';
+
+          document.getElementById('cmsEnquiryList').innerHTML = enquiries.length
+            ? enquiries.map((q) => `
+              <div class="p-4 border border-white/10 bg-pureblack space-y-1">
+                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-silver">${q.category}</div>
+                <div class="font-serif text-xl text-purewhite">${q.name}</div>
+                <div class="text-xs text-ash">${q.email}</div>
+                <p class="text-xs text-mist pt-1">${q.message}</p>
+              </div>`).join('')
+            : '<p class="text-xs text-ash">No Contact enquiries submitted in this browser yet.</p>';
+        }
+
+        // Tabs
+        window.THE_BOARD_CORE.initLayoutIdGroup(document.getElementById('cmsTabGroup'), (tab) => {
+          document.querySelectorAll('.cms-panel').forEach((p) => p.classList.add('hidden'));
+          const active = document.getElementById(`panel-${tab}`);
+          if (active) active.classList.remove('hidden');
+        });
+
+        document.getElementById('cmsResetBtn').addEventListener('click', () => {
+          localStorage.removeItem('theboard_cms_override');
+          window.location.reload();
+        });
+
+        renderModels();
+        renderJournal();
+        renderSubmissions();
+      });
+    })();
+  </script>
+</body>
+</html>

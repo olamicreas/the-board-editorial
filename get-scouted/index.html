@@ -63,13 +63,15 @@
       <a href="../index.html" class="magnetic-btn flex items-center gap-3 focus:outline-none" data-strength="0.18">
         <img src="../assets/tb-logo.png" alt="THE BOARD" class="h-6 md:h-7 w-auto invert" /><span class="w-px h-5 bg-white/20 hidden sm:block"></span><span class="font-serif text-xl md:text-2xl tracking-[0.22em] font-medium text-purewhite">THE BOARD</span>
       </a>
-      <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
         <a href="../index.html" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Home</a>
         <a href="../women/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Women</a>
         <a href="../men/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Men</a>
-        <a href="../development/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Development</a>
-        <a href="../journal/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Journal</a>
+        <a href="../development/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">New Faces</a>
+        <a href="../gambia/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Gambia</a>
+        <a href="../index.html#founder-section" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">About Us</a>
         <a href="../get-scouted/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-purewhite border-b border-purewhite py-2" data-strength="0.24">Get Scouted</a>
+        <a href="../contact/" class="magnetic-btn text-[11px] uppercase tracking-[0.2em] text-silver hover:text-purewhite transition-colors py-2" data-strength="0.24">Contact</a>
       </nav>
       <div class="flex items-center gap-4">
         <a href="../women/" class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-[10px] font-mono uppercase tracking-[0.22em] border border-white/25 hover:bg-purewhite hover:text-pureblack transition-colors duration-300" data-strength="0.28">
@@ -85,9 +87,12 @@
         <a href="../index.html" class="text-sm uppercase tracking-[0.22em] text-mist">Home</a>
         <a href="../women/" class="text-sm uppercase tracking-[0.22em] text-mist">Women</a>
         <a href="../men/" class="text-sm uppercase tracking-[0.22em] text-mist">Men</a>
-        <a href="../development/" class="text-sm uppercase tracking-[0.22em] text-mist">Development</a>
+        <a href="../development/" class="text-sm uppercase tracking-[0.22em] text-mist">Development / New Faces</a>
+        <a href="../gambia/" class="text-sm uppercase tracking-[0.22em] text-mist">Gambia</a>
+        <a href="../index.html#founder-section" class="text-sm uppercase tracking-[0.22em] text-mist">About Us</a>
         <a href="../journal/" class="text-sm uppercase tracking-[0.22em] text-mist">Journal</a>
         <a href="../get-scouted/" class="text-sm uppercase tracking-[0.22em] text-purewhite">Get Scouted</a>
+        <a href="../contact/" class="text-sm uppercase tracking-[0.22em] text-mist">Contact</a>
       </div>
     </div>
   </header>
@@ -139,9 +144,15 @@
                 </div>
               </div>
 
-              <div>
-                <label for="instagramInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Instagram Handle</label>
-                <input id="instagramInput" type="text" placeholder="@username" class="apple-input" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="phoneInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Phone Number</label>
+                  <input id="phoneInput" type="tel" required placeholder="+44 7700 900077" class="apple-input" />
+                </div>
+                <div>
+                  <label for="instagramInput" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-silver mb-2">Instagram Handle (Optional)</label>
+                  <input id="instagramInput" type="text" placeholder="@username" class="apple-input" />
+                </div>
               </div>
 
               <!-- Dynamic Parental Consent for Applicants Under 18 -->
@@ -191,7 +202,8 @@
                   <select id="divisionSelect" class="apple-input">
                     <option value="women">Women</option>
                     <option value="men">Men</option>
-                    <option value="development">Development</option>
+                    <option value="development">Development / New Faces</option>
+                    <option value="gambia">Gambia</option>
                   </select>
                 </div>
               </div>
@@ -463,11 +475,30 @@
           });
         });
 
-        // Form Submit
+        // Form Submit (persists to localStorage for /admin review)
         const form = document.getElementById('scoutApplicationForm');
         const success = document.getElementById('scoutSuccess');
         form.addEventListener('submit', (e) => {
           e.preventDefault();
+          try {
+            const list = JSON.parse(localStorage.getItem('theboard_cms_submissions') || '[]');
+            list.unshift({
+              fullName: document.getElementById('fullName').value,
+              age: document.getElementById('ageInput').value,
+              location: document.getElementById('locationInput').value,
+              email: document.getElementById('emailInput').value,
+              phone: document.getElementById('phoneInput').value,
+              instagram: document.getElementById('instagramInput').value,
+              height: document.getElementById('heightInput').value,
+              waist: document.getElementById('waistInput').value,
+              bust: document.getElementById('bustInput').value,
+              hips: document.getElementById('hipsInput').value,
+              shoes: document.getElementById('shoesInput').value,
+              division: document.getElementById('divisionSelect').value,
+              createdAt: new Date().toISOString()
+            });
+            localStorage.setItem('theboard_cms_submissions', JSON.stringify(list));
+          } catch (_) {}
           form.classList.add('hidden');
           success.classList.remove('hidden');
           window.scrollTo({ top: 0, behavior: 'smooth' });
